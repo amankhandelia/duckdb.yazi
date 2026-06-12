@@ -1,6 +1,8 @@
 # duckdb.yazi
 
-**Uses  [duckdb](https://github.com/duckdb/duckdb) to quickly preview and summarize data files in [yazi](https://github.com/sxyazi/yazi)!**
+> **Notice:** This repository is a fork maintained for the legacy project originally at [https://github.com/wylie102/duckdb.yazi/](https://github.com/wylie102/duckdb.yazi/). The original repository is no longer maintained hence, I have merged all the outstanding PRs here for my own convenience. If you you want you can install directly from this repo or take use reference to know what's working.
+
+**Uses [duckdb](https://github.com/duckdb/duckdb) to quickly preview and summarize data files in [yazi](https://github.com/sxyazi/yazi)!**
 
 <br>
 
@@ -23,11 +25,11 @@ This plugin previews your data files in yazi using DuckDB, with two available vi
 
 Supported file types:
 
-- .csv  
+- .csv
 - .tsv
 - .txt - if tabular data
-- .json  
-- .parquet  
+- .json
+- .parquet
 - .xlsx
 - .duckdb
 - .db - if file is a duckdb database
@@ -49,12 +51,12 @@ Supported file types:
 - In the database view you can even scroll through the list of column names.
 - Output highlighting should now work across any os (where duckdb supports it).
 
->Requires a small amount of extra configuration from previous versions. These are keymaps (I use `H` and `L`) and some other aditional customisation options.
+> Requires a small amount of extra configuration from previous versions. These are keymaps (I use `H` and `L`) and some other aditional customisation options.
 >
->See the [Installation](https://github.com/wylie102/duckdb.yazi/tree/main?tab=readme-ov-file#installation) and [Configuration](https://github.com/wylie102/duckdb.yazi/tree/main?tab=readme-ov-file#configurationcustomisation) sections.
+> See the [Installation](https://github.com/amankhandelia/duckdb.yazi/tree/main?tab=readme-ov-file#installation) and [Configuration](https://github.com/amankhandelia/duckdb.yazi/tree/main?tab=readme-ov-file#configurationcustomisation) sections.
 
->**Cache changes - update 04/04/25** - If you want info on the latest (cache related changes) then see [here](https://github.com/wylie102/duckdb.yazi?tab=readme-ov-file#setup-and-usage-changes-from-previous-versions). Otherwise keep reading new features and config options below.
-<br>
+> **Cache changes - update 04/04/25** - If you want info on the latest (cache related changes) then see [here](https://github.com/amankhandelia/duckdb.yazi?tab=readme-ov-file#setup-and-usage-changes-from-previous-versions). Otherwise keep reading new features and config options below.
+> <br>
 
 <br>
 
@@ -134,7 +136,7 @@ Once these are installed you can use the yazi plugin manager to install the plug
 Use the command:
 
 ```
-ya pkg add wylie102/duckdb
+ya pkg add amankhandelia/duckdb
 ```
 
 in your terminal
@@ -171,11 +173,11 @@ prepend_preloaders = [
 ]
 ```
 
->note on .txt: I have tried to exclude files that contain only raw text (if duckdb reads only one column). However, if you don't ever work with .txt files which contain tabular data (basically misnamed csv or tsv files) then you can just not include the .txt lines in your setup.
+> note on .txt: I have tried to exclude files that contain only raw text (if duckdb reads only one column). However, if you don't ever work with .txt files which contain tabular data (basically misnamed csv or tsv files) then you can just not include the .txt lines in your setup.
 
 <br>
 
->note on .xlsx: This can be temperamental, especially around inferring types. This is due to the way that duckdb handles excel files. This feature currently uses st_read from the spatial extension since it gives the most consistent type results. Hopefully they will soon implement some of the smart type detection from the csv reader in their excel extension and then we can use that instead.
+> note on .xlsx: This can be temperamental, especially around inferring types. This is due to the way that duckdb handles excel files. This feature currently uses st_read from the spatial extension since it gives the most consistent type results. Hopefully they will soon implement some of the smart type detection from the csv reader in their excel extension and then we can use that instead.
 
 <br>
 
@@ -188,7 +190,7 @@ Then create an `init.lua` file in the same folder and add
 require("duckdb"):setup()
 ```
 
-This is where the configuration/settings can go ([see below](https://github.com/wylie102/duckdb.yazi?tab=readme-ov-file#configurationcustomisation)), but the init.lua file and this line are required for the plugin to run, even if the settings are blank. Another option is to add all of the settings with the defaults in so that it's easy to change at a later date.
+This is where the configuration/settings can go ([see below](https://github.com/amankhandelia/duckdb.yazi?tab=readme-ov-file#configurationcustomisation)), but the init.lua file and this line are required for the plugin to run, even if the settings are blank. Another option is to add all of the settings with the defaults in so that it's easy to change at a later date.
 
 <br>
 
@@ -219,15 +221,15 @@ desc = "open with duckdb ui"
 
 ```
 
->I use `H` and `L` because it makes logical sense to me.
+> I use `H` and `L` because it makes logical sense to me.
 >
->But these overwrite:
+> But these overwrite:
 >
->- `H` - previous directory and
->- `L` - next directory
->(different from standard `h` and `l` for patent and child directory).
+> - `H` - previous directory and
+> - `L` - next directory
+>   (different from standard `h` and `l` for patent and child directory).
 >
->So if you use those you might want to choose something else, or remap those to <C-h> and <C-l> instead.
+> So if you use those you might want to choose something else, or remap those to <C-h> and <C-l> instead.
 
 <br>
 
@@ -294,7 +296,7 @@ This should be placed in your home directory ([duckdb docs](https://duckdb.org/d
 You can customise the colors of the preview using the following options
 
 ```
-.highlight_colors layout gray 
+.highlight_colors layout gray
 .highlight_colors column_name magenta bold
 .highlight_colors column_type gray
 .highlight_colors string_value cyan
